@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "name": "Headshot",
+      "featured": false,
+      "details": [
+        "Professional Use",
+        "1 Location · 30 Minutes",
+        "1–2 Retouched Edited Images",
+        "Email Delivery with Rights"
+      ]
+    },
+    {
+      "name": "Business & Brand",
+      "featured": false,
+      "details": [
+        "Corporate, Restaurant & Workplace",
+        "1 Location",
+        "2 Hours of Coverage",
+        "Commercial Usage Rights"
+      ]
+    },
+    {
+      "name": "Couples, Engagement & Maternity",
+      "featured": false,
+      "details": [
+        "1 Location of Your Choice",
+        "2 Hours of Coverage",
+        "Edited Online Gallery",
+        "Guided, Relaxed Posing"
+      ]
+    },
+    {
+      "name": "Children, Family & Pets",
+      "featured": false,
+      "details": [
+        "1 Location",
+        "3 Hours of Coverage",
+        "Candid & Posed Portraits",
+        "Pet-Friendly Sessions"
+      ]
+    },
+    {
       "name": "Wedding",
       "badge": "Most Popular",
       "featured": true,
@@ -13,58 +53,13 @@
       ]
     },
     {
-      "name": "Couples, Engagement & Maternity",
-      "badge": "",
-      "featured": false,
-      "details": [
-        "1 Location of Your Choice",
-        "2 Hours of Coverage",
-        "Edited Online Gallery",
-        "Guided, Relaxed Posing"
-      ]
-    },
-    {
-      "name": "Children, Family & Pets",
-      "badge": "",
-      "featured": false,
-      "details": [
-        "1 Location",
-        "3 Hours of Coverage",
-        "Candid & Posed Portraits",
-        "Pet-Friendly Sessions"
-      ]
-    },
-    {
       "name": "Events",
-      "badge": "",
       "featured": false,
       "details": [
         "Family, Reunions & Sports",
         "1 Location",
         "3 Hours of Coverage",
         "High-Resolution Digital Delivery"
-      ]
-    },
-    {
-      "name": "Business & Brand",
-      "badge": "",
-      "featured": false,
-      "details": [
-        "Corporate, Restaurant & Workplace",
-        "1 Location",
-        "2 Hours of Coverage",
-        "Commercial Usage Rights"
-      ]
-    },
-    {
-      "name": "Headshot",
-      "badge": "",
-      "featured": false,
-      "details": [
-        "Professional Use",
-        "1 Location · 30 Minutes",
-        "1–2 Retouched Edited Images",
-        "Email Delivery with Rights"
       ]
     }
   ]
