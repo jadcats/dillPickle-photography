@@ -4,31 +4,31 @@
       "title": "Golden Hour Ceremony",
       "category": "weddings",
       "category_label": "Weddings",
-      "image": "images/sample-wedding-01.jpg"
+      "image": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
     },
     {
       "title": "Lakefront Engagement",
       "category": "couples",
       "category_label": "Couples & Engagement",
-      "image": "images/sample-couples-01.jpg"
+      "image": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
     },
     {
       "title": "Autumn Family Walk",
       "category": "family",
       "category_label": "Family & Pets",
-      "image": "images/sample-family-01.jpg"
+      "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80"
     },
     {
       "title": "Candlelit Reception Details",
       "category": "events",
       "category_label": "Events",
-      "image": "images/sample-events-01.jpg"
+      "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80"
     },
     {
       "title": "Studio Portrait Session",
       "category": "business",
       "category_label": "Business & Headshots",
-      "image": "images/sample-business-01.jpg"
+      "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
