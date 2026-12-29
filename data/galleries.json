@@ -1,0 +1,34 @@
+{
+  "photos": [
+    {
+      "title": "Golden Hour Ceremony",
+      "category": "weddings",
+      "category_label": "Weddings",
+      "image": "images/sample-wedding-01.jpg"
+    },
+    {
+      "title": "Lakefront Engagement",
+      "category": "couples",
+      "category_label": "Couples & Engagement",
+      "image": "images/sample-couples-01.jpg"
+    },
+    {
+      "title": "Autumn Family Walk",
+      "category": "family",
+      "category_label": "Family & Pets",
+      "image": "images/sample-family-01.jpg"
+    },
+    {
+      "title": "Candlelit Reception Details",
+      "category": "events",
+      "category_label": "Events",
+      "image": "images/sample-events-01.jpg"
+    },
+    {
+      "title": "Studio Portrait Session",
+      "category": "business",
+      "category_label": "Business & Headshots",
+      "image": "images/sample-business-01.jpg"
+    }
+  ]
+}
