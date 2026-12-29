@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DillPickle Photography — It's all in the detail.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F5F9;
+      --primary: #2B2536;
+      --accent: #766A8C;
+      --soft: #B8B1C7;
+      --border: #E1DDE8;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-wordmark: 'Oswald', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--primary);
+      background-color: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      font-family: var(--font-wordmark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-wordmark .top { font-size: 1.05rem; font-weight: 500; }
+    .brand-wordmark .bottom { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.14em; margin-top: 2px; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a { transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: #FFFFFF; }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline { background: rgba(255,255,255,0.92); color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface); border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      background: linear-gradient(rgba(43, 37, 54, 0.46), rgba(43, 37, 54, 0.56)),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      padding: 40px 24px;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--surface);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 30px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Sections */
+    section { padding: 80px 24px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-header p { color: #524B5E; font-size: 0.98rem; }
+
+    /* Philosophy Strip */
+    .philosophy {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .philosophy blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      max-width: 760px;
+      margin: 0 auto 12px;
+      color: var(--primary);
+    }
+    .philosophy cite { font-style: normal; font-size: 0.88rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* Filterable Galleries */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(43,37,54,0.72), transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--soft); }
+    .gallery-overlay h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; }
+
+    /* Packages */
+    .packages-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .pkg-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pkg-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(43,37,54,0.06); }
+    .pkg-card.featured { border-color: var(--accent); position: relative; }
+    .pkg-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: var(--surface);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .pkg-card h3 { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; margin-bottom: 10px; }
+    .pkg-details { list-style: none; margin: 16px 0 24px; font-size: 0.93rem; color: #524B5E; }
+    .pkg-details li { padding: 6px 0; border-bottom: 1px solid var(--surface); }
+    .pkg-details li:last-child { border-bottom: none; }
+    .pkg-note { text-align: center; margin-top: 28px; font-size: 0.9rem; color: var(--accent); }
+
+    /* About & Gear */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-img { border-radius: 6px; overflow: hidden; aspect-ratio: 4/5; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text h2 { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 500; margin-bottom: 14px; }
+    .about-text p { color: #524B5E; margin-bottom: 16px; }
+    .badge-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      border: 1px solid var(--soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    details.gear-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 12px;
+      padding: 14px 18px;
+    }
+    details.gear-accordion summary {
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    details.gear-accordion ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #524B5E;
+    }
+
+    /* Inquiry Form */
+    .inquire-section { background: var(--surface); border-top: 1px solid var(--border); }
+    .inquire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .inquire-info h2 { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 500; margin-bottom: 14px; }
+    .inquire-info p { color: #524B5E; margin-bottom: 20px; }
+    .contact-list { list-style: none; font-size: 0.94rem; color: var(--primary); }
+    .contact-list li { margin-bottom: 10px; }
+
+    form.inquiry-form {
+      background: var(--bg);
+      padding: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+    .form-group label { font-size: 0.84rem; font-weight: 500; margin-bottom: 6px; color: var(--primary); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--primary);
+      background: var(--bg);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    #formStatus { margin-top: 12px; font-size: 0.9rem; color: var(--accent); font-weight: 500; }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 56px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 32px;
+    }
+    .footer-sister { font-size: 0.9rem; color: var(--soft); }
+    .footer-sister a { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(43, 37, 54, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 80vh; max-width: 90vw; border-radius: 4px; }
+    .lightbox-caption { color: #FFFFFF; margin-top: 14px; font-family: var(--font-serif); font-size: 1.1rem; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid, .inquire-grid, .form-row { grid-template-columns: 1fr; }
+      nav ul { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 20px; gap: 16px; }
+      nav ul.open { display: flex; }
+      .mobile-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand" aria-label="DillPickle Photography Home">
+        <svg width="36" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 9H11L13.5 5H22.5L25 9H31C32.1 9 33 9.9 33 11V24C33 25.1 32.1 26 31 26H5C3.9 26 3 25.1 3 24V11C3 9.9 3.9 9 5 9Z"/>
+          <circle cx="18" cy="17.5" r="5"/>
+          <circle cx="28" cy="13" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="top">DillPickle</span>
+          <span class="bottom">Photography</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" onclick="document.getElementById('navList').classList.toggle('open')" aria-label="Toggle Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <nav>
+        <ul id="navList">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#galleries">Galleries</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#inquire" class="nav-cta">Inquire</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Des Plaines, Illinois &middot; Weddings &amp; Portraits</span>
+      <h1>It’s all in the detail.</h1>
+      <p>Timeless, true-to-color photography for weddings, couples, families, events, and small businesses—captured with warmth and care.</p>
+      <div class="hero-actions">
+        <a href="#galleries" class="btn btn-primary">View Galleries</a>
+        <a href="#inquire" class="btn btn-outline">Check Availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <div class="philosophy">
+    <blockquote>“We believe the magic lives in the quiet glances, the laughter between poses, and the small details that make your story unmistakably yours.”</blockquote>
+    <cite>Jessica &amp; Cedric Elam</cite>
+  </div>
+
+  <!-- Filterable Galleries (auto-loaded from data/galleries.json) -->
+  <section id="galleries">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2>Selected Galleries</h2>
+        <p>Browse by session type and click any photo for a distraction-free view.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" data-filter="couples">Couples &amp; Engagement</button>
+        <button class="filter-btn" data-filter="family">Family &amp; Pets</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+        <button class="filter-btn" data-filter="business">Business &amp; Headshots</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Packages (auto-loaded from data/packages.json) -->
+  <section id="packages" class="packages-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Investment</span>
+        <h2>Session Packages</h2>
+        <p>Straightforward coverage tailored to your day. Custom packages are always available upon request.</p>
+      </div>
+
+      <div class="packages-grid" id="packagesGrid"></div>
+
+      <p class="pkg-note">Looking for something specific? Let us know your timeline and we’ll build a custom package.</p>
+    </div>
+  </section>
+
+  <!-- About & Gear -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=80" alt="Photographer holding camera" />
+        </div>
+        <div class="about-text">
+          <span class="section-tag">About Us</span>
+          <h2>Meet Jessica &amp; Cedric</h2>
+          <span class="badge-pill">2021 Vetted by Canon</span>
+          <p>Based in Des Plaines, Illinois, we approach every shoot like family—focusing on honest emotion, comfortable direction, and the little details you’ll want to remember decades from now.</p>
+          <p>Whether we’re documenting a full wedding day or capturing a quick professional headshot, our goal is simple: crisp, timeless imagery delivered with care.</p>
+
+          <details class="gear-accordion">
+            <summary>View Our Camera &amp; Lens Gear List</summary>
+            <ul>
+              <li>Professional Canon full-frame camera bodies (dual card slots for backup)</li>
+              <li>Fast prime &amp; zoom lenses for natural low-light weddings and crisp portraits</li>
+              <li>Off-camera flash &amp; diffusers for receptions and indoor corporate spaces</li>
+              <li>Backup batteries, memory cards, and portable lighting kit</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquire -->
+  <section id="inquire" class="inquire-section">
+    <div class="container">
+      <div class="inquire-grid">
+        <div class="inquire-info">
+          <span class="section-tag">Contact</span>
+          <h2>Let’s plan your shoot.</h2>
+          <p>Share your preferred date and session type, and we’ll get back to you with availability and full package details.</p>
+          <ul class="contact-list">
+            <li><strong>Phone:</strong> 608-618-3455</li>
+            <li><strong>Location:</strong> Des Plaines, IL</li>
+            <li><strong>Instagram:</strong> @dillpicklephotography</li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form" id="inquiryForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" required placeholder="Alex Morgan" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="alex@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="shootType">Session Type</label>
+              <select id="shootType"></select>
+            </div>
+            <div class="form-group">
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your vision</label>
+            <textarea id="message" rows="4" placeholder="Location ideas, guest count, or any questions..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+          <p id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="brand" style="color: #FFFFFF;">
+        <svg width="32" height="26" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 9H11L13.5 5H22.5L25 9H31C32.1 9 33 9.9 33 11V24C33 25.1 32.1 26 31 26H5C3.9 26 3 25.1 3 24V11C3 9.9 3.9 9 5 9Z"/>
+          <circle cx="18" cy="17.5" r="5"/>
+          <circle cx="28" cy="13" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="top">DillPickle</span>
+          <span class="bottom" style="color: var(--soft);">Photography</span>
+        </div>
+      </div>
+
+      <div class="footer-sister">
+        Looking for recipes, travel &amp; everyday design? Visit <a href="https://dillpickleconsulting.com" target="_blank" rel="noopener">DillPickle Consulting</a>.
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 DillPickle Photography &middot; Des Plaines, IL</span>
+      <span>608-618-3455</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    // Strips any leading slash so GitHub Pages finds images/... properly
+    const fixPath = (p) => (p ? String(p).replace(/^\//, '') : '');
+
+    const fallbackGallery = [
+      { title: "Golden Hour Ceremony", category: "weddings", category_label: "Weddings", image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" },
+      { title: "Lakefront Engagement", category: "couples", category_label: "Couples & Engagement", image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" },
+      { title: "Autumn Family Walk", category: "family", category_label: "Family & Pets", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80" },
+      { title: "Candlelit Reception Details", category: "events", category_label: "Events", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" },
+      { title: "Studio Portrait Session", category: "business", category_label: "Business & Headshots", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" },
+      { title: "Florals & Fine Details", category: "weddings", category_label: "Weddings", image: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80" }
+    ];
+
+    const fallbackPackages = [
+      { name: "Wedding", badge: "Most Popular", featured: true, details: ["2 Photographers · 2 Locations", "9.5 Hours of Coverage", "250 Edited Images", "USB Drive with Print Rights", "Complimentary Engagement Session"] },
+      { name: "Couples, Engagement & Maternity", badge: "", featured: false, details: ["1 Location of Your Choice", "2 Hours of Coverage", "Edited Online Gallery", "Guided, Relaxed Posing"] },
+      { name: "Children, Family & Pets", badge: "", featured: false, details: ["1 Location", "3 Hours of Coverage", "Candid & Posed Portraits", "Pet-Friendly Sessions"] },
+      { name: "Events", badge: "", featured: false, details: ["Family, Reunions & Sports", "1 Location", "3 Hours of Coverage", "High-Resolution Digital Delivery"] },
+      { name: "Business & Brand", badge: "", featured: false, details: ["Corporate, Restaurant & Workplace", "1 Location", "2 Hours of Coverage", "Commercial Usage Rights"] },
+      { name: "Headshot", badge: "", featured: false, details: ["Professional Use", "1 Location · 30 Minutes", "1–2 Retouched Edited Images", "Email Delivery with Rights"] }
+    ];
+
+    function renderGallery(photos) {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = photos.map(p => `
+        <div class="gallery-item" data-category="${p.category}" onclick="openLightbox(this)">
+          <img src="${fixPath(p.image)}" alt="${p.title}" loading="lazy" />
+          <div class="gallery-overlay">
+            <span>${p.category_label || p.category}</span>
+            <h3>${p.title}</h3>
+          </div>
+        </div>
+      `).join('');
+      bindFilters();
+    }
+
+    function renderPackages(items) {
+      const grid = document.getElementById('packagesGrid');
+      const select = document.getElementById('shootType');
+      grid.innerHTML = items.map(pkg => `
+        <div class="pkg-card ${pkg.featured ? 'featured' : ''}">
+          <div>
+            ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ''}
+            <h3>${pkg.name}</h3>
+            <ul class="pkg-details">
+              ${(pkg.details || []).map(d => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+          <button class="btn ${pkg.featured ? 'btn-primary' : 'btn-outline'}" onclick="selectPackage('${pkg.name.replace(/'/g, "\\'")}')">Request Pricing</button>
+        </div>
+      `).join('');
+
+      select.innerHTML = items.map(pkg => `<option value="${pkg.name}">${pkg.name}</option>`).join('');
+    }
+
+    function bindFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      filterBtns.forEach(btn => {
+        btn.onclick = () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          galleryItems.forEach(item => {
+            item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+          });
+        };
+      });
+    }
+
+    fetch('data/galleries.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => renderGallery(data.photos && data.photos.length ? data.photos : fallbackGallery))
+      .catch(() => renderGallery(fallbackGallery));
+
+    fetch('data/packages.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => renderPackages(data.items && data.items.length ? data.items : fallbackPackages))
+      .catch(() => renderPackages(fallbackPackages));
+
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const title = el.querySelector('h3').textContent;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxImg').alt = img.alt;
+      document.getElementById('lightboxCaption').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    function selectPackage(pkgName) {
+      document.getElementById('shootType').value = pkgName;
+      document.getElementById('inquire').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').textContent = "Thanks! Your inquiry preview is ready — wire this form to Formspree when deploying on GitHub Pages.";
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
